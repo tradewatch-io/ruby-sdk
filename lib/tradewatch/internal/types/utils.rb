@@ -74,17 +74,9 @@ module Tradewatch
               return type.coerce(value, strict: strict)
             end
           in Module
-            case type
-            in ->(t) {
-                 t.singleton_class.include?(Enum) ||
-                   t.singleton_class.include?(Union)
-               }
-              return type.coerce(value, strict: strict)
-            else
-              value
-            end
+            return type.coerce(value, strict: strict) if type.singleton_class.include?(Enum) || type.singleton_class.include?(Union)
           else
-            value
+            # Fall through to the strictness check below.
           end
 
           raise Errors::TypeError, "cannot coerce value of type `#{value.class}` to `#{target}`" if strict

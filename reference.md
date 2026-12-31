@@ -189,7 +189,10 @@ Get the last quote tick for the provided symbols.
 <dd>
 
 ```ruby
-client.currencies.get_quotes(symbols: "symbols")
+client.currencies.get_quotes(
+  symbols: "EURUSD,GBPUSD",
+  precision: 4
+)
 ```
 </dd>
 </dl>
@@ -260,7 +263,7 @@ Get the last quote tick for the provided symbol.
 
 ```ruby
 client.currencies.get_quote(
-  symbol: "EUR-USD",
+  symbol: "EURUSD",
   precision: 4
 )
 ```
@@ -469,6 +472,195 @@ client.currencies.get_insights
 </dl>
 </details>
 
+<details><summary><code>client.currencies.<a href="/lib/tradewatch/currencies/client.rb">get_historical_ohlc</a>(symbol) -> Tradewatch::Types::HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.currencies.get_historical_ohlc(
+  symbol: "EURUSD",
+  resolution: "86400",
+  start: 1797206400,
+  end_: 1797552000
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `Tradewatch::Types::HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Tradewatch::Currencies::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.currencies.<a href="/lib/tradewatch/currencies/client.rb">get_historical_ticks</a>(symbol) -> Tradewatch::Types::CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.currencies.get_historical_ticks(
+  symbol: "EURUSD",
+  start: 1797345000,
+  end_: 1797345060
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `String` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Integer` — The number of ticks per page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Tradewatch::Currencies::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## crypto
 <details><summary><code>client.crypto.<a href="/lib/tradewatch/crypto/client.rb">convert</a>(from, to) -> Tradewatch::Types::CryptoConversion</code></summary>
 <dl>
@@ -641,7 +833,7 @@ Get the last quote tick for the provided symbols.
 
 ```ruby
 client.crypto.get_quotes(
-  symbols: "BTC-USD,ETH-USD",
+  symbols: "BTCUSD,SOLUSD",
   precision: 2
 )
 ```
@@ -714,7 +906,7 @@ Get the last quote tick for the provided symbol.
 
 ```ruby
 client.crypto.get_quote(
-  symbol: "BTC-USD",
+  symbol: "BTCUSD",
   precision: 2
 )
 ```
@@ -923,6 +1115,195 @@ client.crypto.get_insights
 </dl>
 </details>
 
+<details><summary><code>client.crypto.<a href="/lib/tradewatch/crypto/client.rb">get_historical_ohlc</a>(symbol) -> Tradewatch::Types::HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.crypto.get_historical_ohlc(
+  symbol: "BTCUSD",
+  resolution: "86400",
+  start: 1797206400,
+  end_: 1797552000
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `Tradewatch::Types::HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Tradewatch::Crypto::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.crypto.<a href="/lib/tradewatch/crypto/client.rb">get_historical_ticks</a>(symbol) -> Tradewatch::Types::CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.crypto.get_historical_ticks(
+  symbol: "BTCUSD",
+  start: 1797345000,
+  end_: 1797345060
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `String` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Integer` — The number of ticks per page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Tradewatch::Crypto::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## indices
 <details><summary><code>client.indices.<a href="/lib/tradewatch/indices/client.rb">get_quotes</a>() -> Tradewatch::Types::LastQuotes</code></summary>
 <dl>
@@ -951,7 +1332,10 @@ Get the last quote tick for the provided symbols.
 <dd>
 
 ```ruby
-client.indices.get_quotes(symbols: "symbols")
+client.indices.get_quotes(
+  symbols: "SP500,NAS100",
+  precision: 2
+)
 ```
 </dd>
 </dl>
@@ -1022,7 +1406,7 @@ Get the last quote tick for the provided symbol.
 
 ```ruby
 client.indices.get_quote(
-  symbol: "DJI",
+  symbol: "SP500",
   precision: 2
 )
 ```
@@ -1231,6 +1615,195 @@ client.indices.get_insights
 </dl>
 </details>
 
+<details><summary><code>client.indices.<a href="/lib/tradewatch/indices/client.rb">get_historical_ohlc</a>(symbol) -> Tradewatch::Types::HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.indices.get_historical_ohlc(
+  symbol: "SP500",
+  resolution: "86400",
+  start: 1797206400,
+  end_: 1797552000
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `Tradewatch::Types::HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Tradewatch::Indices::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.indices.<a href="/lib/tradewatch/indices/client.rb">get_historical_ticks</a>(symbol) -> Tradewatch::Types::CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.indices.get_historical_ticks(
+  symbol: "SP500",
+  start: 1797345000,
+  end_: 1797345060
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `String` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Integer` — The number of ticks per page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Tradewatch::Indices::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## stocks
 <details><summary><code>client.stocks.<a href="/lib/tradewatch/stocks/client.rb">get_quotes</a>() -> Tradewatch::Types::LastQuotes</code></summary>
 <dl>
@@ -1259,7 +1832,10 @@ Get the last quote tick for the provided symbols.
 <dd>
 
 ```ruby
-client.stocks.get_quotes(symbols: "symbols")
+client.stocks.get_quotes(
+  symbols: "AAPL,MSFT",
+  precision: 2
+)
 ```
 </dd>
 </dl>
@@ -1329,7 +1905,10 @@ Get the last quote tick for the provided symbol.
 <dd>
 
 ```ruby
-client.stocks.get_quote(symbol: "symbol")
+client.stocks.get_quote(
+  symbol: "AAPL",
+  precision: 2
+)
 ```
 </dd>
 </dl>
@@ -1825,8 +2404,8 @@ Get market holidays. It takes half-days into account.
 ```ruby
 client.stocks.get_market_holidays(
   mic: "XNYS",
-  start: "2026-02-17",
-  end_: "2026-02-24"
+  start: "2026-02-20",
+  end_: "2026-02-27"
 )
 ```
 </dd>
@@ -1954,10 +2533,10 @@ Get historical OHLC candles for a symbol in a selected resolution and time range
 
 ```ruby
 client.stocks.get_historical_ohlc(
-  symbol: "symbol",
-  resolution: "5",
-  start: 1,
-  end_: 1
+  symbol: "AAPL",
+  resolution: "86400",
+  start: 1797206400,
+  end_: 1797552000
 )
 ```
 </dd>
@@ -2045,9 +2624,9 @@ Get raw historical ticks for a symbol in a selected time range using cursor pagi
 
 ```ruby
 client.stocks.get_historical_ticks(
-  symbol: "symbol",
-  start: 1,
-  end_: 1
+  symbol: "AAPL",
+  start: 1797345000,
+  end_: 1797345060
 )
 ```
 </dd>
@@ -2143,7 +2722,10 @@ Get the last quote tick for the provided symbols.
 <dd>
 
 ```ruby
-client.commodities.get_quotes(symbols: "symbols")
+client.commodities.get_quotes(
+  symbols: "GOLD,BRENT",
+  precision: 2
+)
 ```
 </dd>
 </dl>
@@ -2461,6 +3043,195 @@ client.commodities.get_types
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request_options:** `Tradewatch::Commodities::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.commodities.<a href="/lib/tradewatch/commodities/client.rb">get_historical_ohlc</a>(symbol) -> Tradewatch::Types::HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.commodities.get_historical_ohlc(
+  symbol: "GOLD",
+  resolution: "86400",
+  start: 1797206400,
+  end_: 1797552000
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `Tradewatch::Types::HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Tradewatch::Commodities::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.commodities.<a href="/lib/tradewatch/commodities/client.rb">get_historical_ticks</a>(symbol) -> Tradewatch::Types::CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.commodities.get_historical_ticks(
+  symbol: "GOLD",
+  start: 1797345000,
+  end_: 1797345060
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end_:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `String` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Integer` — The number of ticks per page.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>

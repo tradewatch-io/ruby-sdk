@@ -4,7 +4,7 @@ on: [push, pull_request]
 
 jobs:
   lint:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repo
@@ -22,7 +22,7 @@ jobs:
         run: bundle exec rubocop
 
   test:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repo
@@ -41,7 +41,7 @@ jobs:
 
   publish:
     name: Publish to RubyGems.org
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     needs: [lint, test]
     if: github.event_name == 'push' && contains(github.ref, 'refs/tags/')
 

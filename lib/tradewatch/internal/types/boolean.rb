@@ -16,8 +16,6 @@ module Tradewatch
         # @return [Object]
         def self.coerce(value, strict: strict?)
           case value
-          when TrueClass, FalseClass
-            value
           when Integer
             return value == 1
           when String
